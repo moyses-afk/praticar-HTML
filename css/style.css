@@ -116,5 +116,354 @@ nav:nth-of-type(2) a:hover {
 }
 
 main {
-    
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+section {
+    background-color: var(--branco);
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    border-left: 6px solid var(--vermelho);
+}
+
+section:target {
+    background-color: var(--rosa-claro);
+}
+
+img {
+    display: block;
+    margin: 0 auto 16px;
+    max-width: 100%;
+    height: auto;
+    /* border-radius: 50%;        imagem redonda caso queira testa */
+    border: 4px solid var(--vermelho);
+    box-shadow: var(--sombra);
+    transition: transform 0.4s, filter 0.4s;
+}
+
+img:hover {
+    transform: scale(1.08) rotate(3deg);
+    filter: brightness(1.1) saturate(1.3);
+}
+
+ul, ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* marcador personalizado */
+section ul li::marker {
+    color: var(--vermelho);
+    font-size: 1.2em;
+}
+
+ol li::marker {
+    font-weight: bold;
+    color: var(--vermelho);
+}
+
+a {
+    color: var(--vermelho);
+}
+
+a:hover {
+    color: var(--vermelho-escuro);
+    text-decoration: underline wavy;
+}
+
+/* Seletor de atributo: só links que abrem em nova aba blz */
+a[target="_blank"]::after {
+    content: " ↗";
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+thead th {
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--rosa-claro);
+}
+
+tbody tr:hover {
+    background-color: #ffc2d0;
+}
+
+blockquote {
+    margin: 16px 0;
+    padding: 16px 20px;
+    background-color: var(--rosa-claro);
+    border-left: 6px solid var(--vermelho);
+    border-radius: 0 var(--raio) var(--raio) 0;
+    font-style: italic;
+}
+
+blockquote::before {
+    content: "“";
+    font-size: 2rem;
+    color: var(--vermelho);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+fieldset {
+    border: 2px solid var(--vermelho);
+    border-radius: var(--raio);
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: #fffafb;
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: var(--vermelho);
+}
+
+label {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+input, select, textarea {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px;
+    margin-top: 4px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Quando você clica no campo */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 4px rgba(212, 22, 60, 0.2);
+}
+
+input:valid {
+    border-color: #2e9e5b;
+}
+
+input:invalid:not(:placeholder-shown) {
+    border-color: #e53935;
+}
+
+input:required {
+    border-left: 6px solid var(--vermelho);
+}
+
+input:disabled {
+    background-color: #eee;
+    cursor: not-allowed;
+}
+
+input:read-only {
+    background-color: #f5f5f5;
+}
+
+::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    accent-color: var(--vermelho);
+}
+
+input[type="range"] {
+    accent-color: var(--vermelho);
+    padding: 0;
+}
+
+input[type="color"] {
+    width: 80px;
+    height: 40px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    background-color: #f5f5f5;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;      /* só esticar para baixo */
+}
+
+progress, meter {
+    width: 200px;
+    height: 20px;
+    accent-color: var(--vermelho);
+}
+
+button {
+    padding: 10px 22px;
+    margin: 4px 4px 4px 0;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+    background-color: var(--vermelho-escuro);
+    box-shadow: var(--sombra);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button[type="reset"] {
+    background-color: #777;
+}
+
+button[type="button"] {
+    background-color: transparent;
+    color: var(--vermelho);
+    border: 2px solid var(--vermelho);
+}
+
+/* Só detalhes extras ok */
+/* Cor ao selecionar texto com o mouse */
+::selection {
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+/* Primeira letra de cada parágrafo da seção "Sobre" */
+#sobre p::first-letter {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--vermelho);
+}
+
+/* Primeiro e último item de uma lista */
+li:first-child {
+    font-weight: bold;
+}
+
+footer {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    text-align: center;
+    padding: 24px 16px;
+    margin-top: 40px;
+}
+
+footer p {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+footer a {
+    color: var(--branco);
+    font-weight: bold;
+}
+
+/* Umas animações */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: aparecer 0.8s ease-out;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+
+h1 {
+    animation: pulsar 3s ease-in-out infinite;
+}
+
+/* responsivo (celular) */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Modo escuro, só funciona de acordo com a configuração do dispositivo */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --creme: #1e1a1c;
+        --branco: #2a2427;
+        --cinza: #e0d6d9;
+        --rosa-claro: #3a2229;
+    }
+
+    header {
+        background: linear-gradient(135deg, #3a2229, #2a1a20);
+    }
+
+    fieldset {
+        background-color: #2f282b;
+    }
+
+    input, select, textarea {
+        background-color: #1e1a1c;
+        color: #e0d6d9;
+    }
 }
